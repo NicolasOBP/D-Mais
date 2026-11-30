@@ -1,4 +1,5 @@
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { Box, PressableBox, Text } from "@core-components"
 
@@ -39,8 +40,15 @@ const tabBarIconMap: TabBarIconMap = {
 }
 
 export function TabBar({ navigation, state, descriptors }: BottomTabBarProps) {
+	const { bottom } = useSafeAreaInsets()
+
 	return (
-		<Box backgroundColor="background" height={50} paddingHorizontal="s16">
+		<Box
+			backgroundColor="background"
+			height={50}
+			paddingHorizontal="s16"
+			style={{ marginBottom: bottom, marginTop: -20 }}
+		>
 			<Box
 				borderRadius="rounded"
 				flex={1}

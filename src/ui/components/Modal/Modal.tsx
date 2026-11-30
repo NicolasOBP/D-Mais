@@ -6,6 +6,7 @@ import Animated, { useDerivedValue, useSharedValue, withTiming } from "react-nat
 import { useAppTheme } from "@theme"
 import { useHideKeyboard } from "@utils"
 
+import { KeyboardModalWrapper } from "@containers"
 import { Box } from "@core-components"
 
 import { ModalFooter } from "./components/ModalFooter"
@@ -45,26 +46,28 @@ export function Modal() {
 
 	return (
 		<Animated.View style={[styles.backdrop, backdropAnimatedStyle]}>
-			<Pressable
-				onPress={useHideKeyboard}
-				style={{ flex: 1, alignItems: "center", justifyContent: "center" }}
-			>
-				<Animated.View style={modalAnimatedStyle}>
-					<Box p="s16" borderRadius="default" width={widthValue} gap="s32">
-						{modal.HeaderComponent ?? (
-							<ModalHeader
-								title={modal.headerTitle}
-								subtitle={modal.headerSubtitle}
-								showCloseButton={modal.showCloseButton}
-							/>
-						)}
+			<KeyboardModalWrapper>
+				<Pressable
+					onPress={useHideKeyboard}
+					style={{ flex: 1, alignItems: "center", justifyContent: "center" }}
+				>
+					<Animated.View style={modalAnimatedStyle}>
+						<Box p="s16" borderRadius="default" width={widthValue} gap="s32">
+							{modal.HeaderComponent ?? (
+								<ModalHeader
+									title={modal.headerTitle}
+									subtitle={modal.headerSubtitle}
+									showCloseButton={modal.showCloseButton}
+								/>
+							)}
 
-						{modal.BodyComponent}
+							{modal.BodyComponent}
 
-						{modal.footerButton ? <ModalFooter {...modal.footerButton} /> : modal.FooterComponent}
-					</Box>
-				</Animated.View>
-			</Pressable>
+							{modal.footerButton ? <ModalFooter {...modal.footerButton} /> : modal.FooterComponent}
+						</Box>
+					</Animated.View>
+				</Pressable>
+			</KeyboardModalWrapper>
 		</Animated.View>
 	)
 }
