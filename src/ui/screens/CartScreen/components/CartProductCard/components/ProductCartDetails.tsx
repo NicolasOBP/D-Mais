@@ -4,7 +4,6 @@ import { useProductVolumeModal } from "@hooks"
 import type { ProductSchema } from "@schemas"
 import { useNumberFormat } from "@utils"
 
-import { Icon } from "@components"
 import { Box, type BoxProps, Text } from "@core-components"
 
 type Props = {
@@ -25,7 +24,7 @@ export function ProductCartDetails({ product }: Props) {
 	const {
 		closeModal,
 		reset: resetForm,
-		handleShowModal: handleEditProduct,
+		//handleShowModal: handleEditProduct,
 	} = useProductVolumeModal({
 		product,
 		onSubmit: onSubmitEdit,
@@ -79,7 +78,7 @@ export function ProductCartDetails({ product }: Props) {
 					</Text>
 				</Box>
 
-				<Icon name="pencil" color="primary" onPress={handleEditProduct} />
+				{/* <Icon name="pencil" color="primary" onPress={handleEditProduct} /> */}
 			</Box>
 		</Box>
 	)
