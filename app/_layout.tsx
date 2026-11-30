@@ -22,7 +22,6 @@ import {
 } from "@infra"
 
 import { BackToSell, Modal, Toast, useModal } from "@components"
-import { WrapperApp } from "@containers"
 import { Box, Text } from "@core-components"
 
 import theme from "../src/ui/theme/theme"
@@ -125,15 +124,13 @@ export default function RootLayout() {
 			<RepositoryProvider value={AppRepositories}>
 				<AuthProvider>
 					<ThemeProvider theme={theme}>
-						<WrapperApp>
-							<StatusBar style="dark" />
-							<Routes />
+						<StatusBar style="dark" />
+						<Routes />
 
-							<BackToSell />
-							<Modal />
-							<Toast />
-							<AppStateMonitor />
-						</WrapperApp>
+						<BackToSell />
+						<Modal />
+						<Toast />
+						<AppStateMonitor />
 					</ThemeProvider>
 				</AuthProvider>
 			</RepositoryProvider>
